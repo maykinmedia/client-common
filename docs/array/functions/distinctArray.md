@@ -2,7 +2,7 @@
 
 ***
 
-[@maykin-ui/client-common](../../README.md) / [format](../README.md) / distinctArray
+[@maykin-ui/client-common](../../README.md) / [array](../README.md) / distinctArray
 
 # Function: distinctArray()
 

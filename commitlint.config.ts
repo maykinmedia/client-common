@@ -1,10 +1,9 @@
 /**
- * @example: :sparkles: #1 - feat: implement new feature
- * @see https://regexr.com/7qm0o
- * @type {RegExp}
+ * @example :sparkles: #1 - feat: implement new feature
+ * @see https://regex101.com/r/jtMN7L/1
  */
 const COMMIT_PATTERN =
-  /(:\w+:)(?:\s+(#\d+))?\s-\s([\w\s]+)(?:\((\w+)\))?:\s(.+)/;
+  /(:\w+:)(?:\s+(#\d+))?\s-\s([\w\s]+)(?:\((\w+)\))?!?:\s(.+)/;
 
 // We can't use commitlint type enum here due to gitmoji.
 const TYPE_ENUM = [

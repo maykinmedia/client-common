@@ -2,7 +2,7 @@
 
 ***
 
-[@maykin-ui/client-common](../../README.md) / [format](../README.md) / forceArray
+[@maykin-ui/client-common](../../README.md) / [array](../README.md) / forceArray
 
 # Function: forceArray()
 

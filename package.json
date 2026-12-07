@@ -21,53 +21,58 @@
       "import": "./dist/es/index.js",
       "require": "./dist/cjs/index.js"
     },
+    "./array": {
+      "types": "./dist/types/array/index.d.ts",
+      "import": "./dist/es/array.js",
+      "require": "./dist/cjs/array.js"
+    },
     "./assert": {
-      "types": "./dist/types/assert/assert.d.ts",
+      "types": "./dist/types/assert/index.d.ts",
       "import": "./dist/es/assert.js",
       "require": "./dist/cjs/assert.js"
     },
     "./cache": {
-      "types": "./dist/types/cache/cache.d.ts",
+      "types": "./dist/types/cache/index.d.ts",
       "import": "./dist/es/cache.js",
       "require": "./dist/cjs/cache.js"
     },
     "./cookie": {
-      "types": "./dist/types/cookie/cookie.d.ts",
+      "types": "./dist/types/cookie/index.d.ts",
       "import": "./dist/es/cookie.js",
       "require": "./dist/cjs/cookie.js"
     },
     "./debounce": {
-      "types": "./dist/types/debounce/debounce.d.ts",
+      "types": "./dist/types/debounce/index.d.ts",
       "import": "./dist/es/debounce.js",
       "require": "./dist/cjs/debounce.js"
     },
     "./delay": {
-      "types": "./dist/types/delay/delay.d.ts",
+      "types": "./dist/types/delay/index.d.ts",
       "import": "./dist/es/delay.js",
       "require": "./dist/cjs/delay.js"
     },
     "./env": {
-      "types": "./dist/types/env/env.d.ts",
+      "types": "./dist/types/env/index.d.ts",
       "import": "./dist/es/env.js",
       "require": "./dist/cjs/env.js"
     },
     "./factory": {
-      "types": "./dist/types/factory/factory.d.ts",
+      "types": "./dist/types/factory/index.d.ts",
       "import": "./dist/es/factory.js",
       "require": "./dist/cjs/factory.js"
     },
     "./form": {
-      "types": "./dist/types/form/form.d.ts",
+      "types": "./dist/types/form/index.d.ts",
       "import": "./dist/es/form.js",
       "require": "./dist/cjs/form.js"
     },
     "./format": {
-      "types": "./dist/types/format/format.d.ts",
+      "types": "./dist/types/format/index.d.ts",
       "import": "./dist/es/format.js",
       "require": "./dist/cjs/format.js"
     },
     "./preference": {
-      "types": "./dist/types/preference/preference.d.ts",
+      "types": "./dist/types/preference/index.d.ts",
       "import": "./dist/es/preference.js",
       "require": "./dist/cjs/preference.js"
     }
