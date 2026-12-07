@@ -14,5 +14,6 @@
 - [factory](factory/README.md)
 - [form](form/README.md)
 - [format](format/README.md)
+- [object](object/README.md)
 - [preference](preference/README.md)
 - [timing](timing/README.md)

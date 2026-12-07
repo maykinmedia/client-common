@@ -6,5 +6,6 @@ export * from "./env";
 export * from "./factory";
 export * from "./form";
 export * from "./format";
+export * from "./object";
 export * from "./preference";
 export * from "./timing";
