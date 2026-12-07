@@ -6,6 +6,7 @@
 
 ## Modules
 
+- [array](array/README.md)
 - [assert](assert/README.md)
 - [cache](cache/README.md)
 - [cookie](cookie/README.md)
