@@ -1,0 +1,163 @@
+type PreviousDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+/**
+ * Joins a property key and a nested path using a dot separator.
+ *
+ * - If `K` is a string or number and `P` is a string, returns the combined path.
+ * - Otherwise, resolves to `never`.
+ *
+ * @typeParam K - Property key to prepend to the path
+ * @typeParam P - Nested dot-separated path
+ */
+type Join<K, P> = K extends string | number
+  ? P extends string
+    ? `${K}.${P}`
+    : never
+  : never;
+
+/**
+ * Infers the valid array indices as string literals.
+ *
+ * - For arrays with a dynamic length, resolves to `${number}`.
+ * - For tuples with a fixed length, resolves to their valid numeric indices.
+ *
+ * @typeParam T - Array or tuple type
+ */
+type ArrayIndex<T extends readonly unknown[]> = number extends T["length"]
+  ? `${number}`
+  : Exclude<keyof T, keyof unknown[]> & `${number}`;
+
+/**
+ * Recursively generates valid dot-separated paths for an object or array.
+ *
+ * - Supports nested object properties and array indices.
+ * - Supports both string and numeric property keys.
+ * - Stops recursion when `Depth` reaches `0`.
+ * - Excludes `null` and `undefined` values from further traversal.
+ * - For arrays, includes valid indices and paths into their element types.
+ *
+ * @typeParam T - Object or array type to derive paths from
+ * @typeParam Depth - Maximum recursion depth (default: `5`)
+ */
+export type DotPath<T, Depth extends number = 5> = Depth extends 0
+  ? never
+  : T extends null | undefined
+    ? never
+    : T extends readonly (infer U)[]
+      ? ArrayIndex<T> | Join<ArrayIndex<T>, DotPath<U, PreviousDepth[Depth]>>
+      : T extends object
+        ? {
+            [K in keyof T & (string | number)]:
+              | `${K}`
+              | Join<K, DotPath<T[K], PreviousDepth[Depth]>>;
+          }[keyof T & (string | number)]
+        : never;
+
+/**
+ * Recursively infers the value type at a dot-separated path.
+ *
+ * - Resolves nested object properties using their respective key types.
+ * - Supports numeric array indices.
+ * - Distributes over union types.
+ * - Resolves to `undefined` when the current type is `null` or `undefined`.
+ * - Resolves to `never` when the path cannot be resolved.
+ *
+ * @typeParam T - Type to resolve the path against
+ * @typeParam P - Dot-separated path used to locate the value
+ */
+type DotPathValue<T, P extends string> = T extends null | undefined
+  ? undefined
+  : T extends unknown
+    ? P extends `${infer Key}.${infer Rest}`
+      ? Key extends keyof T
+        ? DotPathValue<T[Key], Rest>
+        : Key extends `${number}`
+          ? T extends readonly (infer U)[]
+            ? DotPathValue<U, Rest>
+            : never
+          : never
+      : P extends keyof T
+        ? T[P]
+        : P extends `${number}`
+          ? T extends readonly (infer U)[]
+            ? U
+            : never
+          : never
+    : never;
+
+/**
+ * Gets a nested value from an object using a dot-separated path.
+ *
+ * @typeParam T - Object or array type to retrieve a value from
+ * @typeParam P - Valid dot-separated path within the object
+ * @param object - Object or array to traverse
+ * @param path - Dot-separated path identifying the nested value
+ * @param strict - Optional (default `true`), whether to throw errors when `path`
+ *                 does not resolve. Setting this to `false` will return
+ *                 `undefined` in such cases.
+ *
+ * @returns The value at the specified path, inferred from the input type
+ * @throws Error if `path` does not resolve and `strict` is `true`
+ */
+export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
+  object: T,
+  path: P,
+  strict?: true,
+): DotPathValue<T, P>;
+
+export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
+  object: T,
+  path: P,
+  strict: false,
+): DotPathValue<T, P> | undefined;
+
+export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
+  object: T,
+  path: P,
+  strict = true,
+): DotPathValue<T, P> | undefined {
+  const parts = path.split(".");
+  let current: unknown = object;
+
+  for (const part of parts) {
+    // Validate part.
+    if (!part) {
+      if (strict) throw new Error("Empty path section!");
+      else return undefined;
+    }
+
+    // Validate part.
+    if (current === null || typeof current !== "object") {
+      if (strict)
+        throw new Error(`Cannot traverse path (${path}) at (${part})!`);
+      else return undefined;
+    }
+
+    // Handle Array
+    if (Array.isArray(current)) {
+      const index = Number(part);
+
+      // Validate part.
+      if (!Number.isInteger(index) || index < 0 || index >= current.length) {
+        // eslint-disable-next-line max-depth
+        if (strict) throw new Error(`Invalid array index (${part})!`);
+        else return undefined;
+      }
+
+      current = current[index];
+    }
+    // Handle Object
+    else {
+      // Validate part.
+      if (!(part in current)) {
+        // eslint-disable-next-line max-depth
+        if (strict) throw new Error(`Path (${path}) is broken at (${part})!`);
+        else return undefined;
+      }
+
+      current = (current as Record<number | string, unknown>)[part];
+    }
+  }
+
+  return current as DotPathValue<T, P>;
+}

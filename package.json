@@ -71,6 +71,11 @@
       "import": "./dist/es/format.js",
       "require": "./dist/cjs/format.js"
     },
+    "./object": {
+      "types": "./dist/types/object/index.d.ts",
+      "import": "./dist/es/object.js",
+      "require": "./dist/cjs/object.js"
+    },
     "./preference": {
       "types": "./dist/types/preference/index.d.ts",
       "import": "./dist/es/preference.js",
