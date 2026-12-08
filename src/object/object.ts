@@ -1,3 +1,5 @@
+import { throwIf } from "../assert";
+
 type PreviousDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /**
@@ -124,15 +126,16 @@ export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
   for (const part of parts) {
     // Validate part.
     if (!part) {
-      if (strict) throw new Error("Empty path section!");
-      else return undefined;
+      return throwIf(strict, "Empty path section!", "DOT_PATH_EMPTY_SEGMENT");
     }
 
     // Validate part.
     if (current === null || typeof current !== "object") {
-      if (strict)
-        throw new Error(`Cannot traverse path (${path}) at (${part})!`);
-      else return undefined;
+      return throwIf(
+        strict,
+        `Cannot traverse path (${path}) at (${part})!`,
+        "DOT_PATH_NOT_TRAVERSABLE",
+      );
     }
 
     // Handle Array
@@ -141,9 +144,11 @@ export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
 
       // Validate part.
       if (!Number.isInteger(index) || index < 0 || index >= current.length) {
-        // eslint-disable-next-line max-depth
-        if (strict) throw new Error(`Invalid array index (${part})!`);
-        else return undefined;
+        return throwIf(
+          strict,
+          `Invalid array index (${part})!`,
+          "DOT_PATH_INVALID_INDEX",
+        );
       }
 
       current = current[index];
@@ -152,9 +157,11 @@ export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
     else {
       // Validate part.
       if (!(part in current)) {
-        // eslint-disable-next-line max-depth
-        if (strict) throw new Error(`Path (${path}) is broken at (${part})!`);
-        else return undefined;
+        return throwIf(
+          strict,
+          `Path (${path}) is broken at (${part})!`,
+          "DOT_PATH_MISSING_KEY",
+        );
       }
 
       current = (current as Record<number | string, unknown>)[part];

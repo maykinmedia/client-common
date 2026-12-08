@@ -30,4 +30,4 @@ Optional message string.
 
 ## Throws
 
-Error When the condition is falsy and `throwError` is true.
+Error When the condition is falsy.
