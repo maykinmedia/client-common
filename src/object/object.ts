@@ -65,25 +65,27 @@ export type DotPath<T, Depth extends number = 5> = Depth extends 0
  * @typeParam T - Type to resolve the path against
  * @typeParam P - Dot-separated path used to locate the value
  */
-type DotPathValue<T, P extends string> = T extends null | undefined
-  ? undefined
-  : T extends unknown
-    ? P extends `${infer Key}.${infer Rest}`
-      ? Key extends keyof T
-        ? DotPathValue<T[Key], Rest>
-        : Key extends `${number}`
-          ? T extends readonly (infer U)[]
-            ? DotPathValue<U, Rest>
+type DotPathValue<T, P extends string> = unknown extends T
+  ? unknown
+  : T extends null | undefined
+    ? undefined
+    : T extends unknown
+      ? P extends `${infer Key}.${infer Rest}`
+        ? Key extends keyof T
+          ? DotPathValue<T[Key], Rest>
+          : Key extends `${number}`
+            ? T extends readonly (infer U)[]
+              ? DotPathValue<U, Rest>
+              : never
             : never
-          : never
-      : P extends keyof T
-        ? T[P]
-        : P extends `${number}`
-          ? T extends readonly (infer U)[]
-            ? U
+        : P extends keyof T
+          ? T[P]
+          : P extends `${number}`
+            ? T extends readonly (infer U)[]
+              ? U
+              : never
             : never
-          : never
-    : never;
+      : never;
 
 /**
  * Gets a nested value from an object using a dot-separated path.
