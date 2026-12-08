@@ -1,7 +1,7 @@
 import { MockInstance, beforeEach, expect } from "vitest";
 
 import * as env from "../env";
-import { deprecated, invariant, notImplemented } from "./assert.ts";
+import { deprecated, invariant, notImplemented, throwIf } from "./assert.ts";
 
 let spy: MockInstance;
 
@@ -102,6 +102,24 @@ describe("notImplemented", () => {
     vi.spyOn(env, "isDevelopmentBuild").mockReturnValue(false);
     expect(() => notImplemented("ProdFeature")).toThrowError(
       "NOT_IMPLEMENTED: ProdFeature is not implemented",
+    );
+  });
+});
+
+describe("throwIf", () => {
+  it("should throw if exp is `true`", () => {
+    expect(() => throwIf(true, "expected error")).toThrow(
+      "ERROR: expected error",
+    );
+  });
+
+  it("should not throw if exp is `false`", () => {
+    expect(() => throwIf(false, "unexpected error", "ERROR")).not.toThrow();
+  });
+
+  it("should allow setting an error type", () => {
+    expect(() => throwIf(true, "expected error", "ERROR_EXPECTED")).toThrow(
+      "ERROR_EXPECTED: expected error",
     );
   });
 });

@@ -33,7 +33,7 @@ export function deprecated(
  *
  * @param condition - The condition to check.
  * @param message - Optional message string.
- * @throws Error When the condition is falsy and `throwError` is true.
+ * @throws Error When the condition is falsy.
  */
 export function invariant(
   condition: unknown,
@@ -56,6 +56,20 @@ export function notImplemented(feature?: string) {
     `${feature ?? "Feature"} is not implemented`,
     true,
   );
+}
+
+/**
+ * Throws an error if `exp` is `true`.
+ * Should not be used for assertions, use {@link invariant} instead.
+ *
+ * @param exp - Whether to throw error.
+ * @param message - Message for `Error` instance.
+ * @param type - Optional (default: "ERROR"), A type descriptor of the error.
+ * @throws Error When `exp` is true.
+ */
+export function throwIf(exp: boolean, message: string, type = "ERROR") {
+  if (!exp) return undefined;
+  throwOrWarn(type, message, true);
 }
 
 /**

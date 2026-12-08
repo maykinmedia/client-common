@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- add getByDotSeparatedPath newly created object library
+- added `getByDotSeparatedPath` to newly created object library
+- added `throwIf` to assert library
 
 ### Changed
 
@@ -17,6 +18,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking Changes
 
-- Existing imports of array utilities from "@maykin-ui/client-common/format" may break. n such cases: please import from
-  "@maykin-ui/client-common/array" instead.
+- Existing imports of array utilities from "@maykin-ui/client-common/format" may break. in such cases: please import
+  from "@maykin-ui/client-common/array" instead.
 
