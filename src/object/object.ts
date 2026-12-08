@@ -65,7 +65,7 @@ export type DotPath<T, Depth extends number = 5> = Depth extends 0
  * @typeParam T - Type to resolve the path against
  * @typeParam P - Dot-separated path used to locate the value
  */
-type DotPathValue<T, P extends string> = unknown extends T
+export type DotPathValue<T, P extends string> = unknown extends T
   ? unknown
   : T extends null | undefined
     ? undefined
