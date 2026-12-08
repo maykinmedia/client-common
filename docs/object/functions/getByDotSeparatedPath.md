@@ -8,7 +8,7 @@
 
 ## Call Signature
 
-> **getByDotSeparatedPath**\<`T`, `P`\>(`object`, `path`, `strict`?): `DotPathValue`\<`T`, `P`\>
+> **getByDotSeparatedPath**\<`T`, `P`\>(`object`, `path`, `strict`?): [`DotPathValue`](../type-aliases/DotPathValue.md)\<`T`, `P`\>
 
 Gets a nested value from an object using a dot-separated path.
 
@@ -50,7 +50,7 @@ Optional (default `true`), whether to throw errors when `path`
 
 ### Returns
 
-`DotPathValue`\<`T`, `P`\>
+[`DotPathValue`](../type-aliases/DotPathValue.md)\<`T`, `P`\>
 
 The value at the specified path, inferred from the input type
 
@@ -60,7 +60,7 @@ Error if `path` does not resolve and `strict` is `true`
 
 ## Call Signature
 
-> **getByDotSeparatedPath**\<`T`, `P`\>(`object`, `path`, `strict`): `undefined` \| `DotPathValue`\<`T`, `P`\>
+> **getByDotSeparatedPath**\<`T`, `P`\>(`object`, `path`, `strict`): `undefined` \| [`DotPathValue`](../type-aliases/DotPathValue.md)\<`T`, `P`\>
 
 Gets a nested value from an object using a dot-separated path.
 
@@ -102,7 +102,7 @@ Optional (default `true`), whether to throw errors when `path`
 
 ### Returns
 
-`undefined` \| `DotPathValue`\<`T`, `P`\>
+`undefined` \| [`DotPathValue`](../type-aliases/DotPathValue.md)\<`T`, `P`\>
 
 The value at the specified path, inferred from the input type
 

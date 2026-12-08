@@ -9,6 +9,7 @@
 ## Type Aliases
 
 - [DotPath](type-aliases/DotPath.md)
+- [DotPathValue](type-aliases/DotPathValue.md)
 
 ## Functions
 
