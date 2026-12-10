@@ -186,7 +186,7 @@ describe("getByDotSeparatedPath", () => {
     ).toThrow();
   });
 
-  it("should return undefined when a broken path is referenced in strict mode", () => {
+  it("should return undefined when a broken path is referenced in non-strict mode", () => {
     // @ts-expect-error - Invalid on purpose
     expect(getByDotSeparatedPath(OBJECT_MEMBERS, "", false)).toBeUndefined();
     expect(
