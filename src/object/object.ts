@@ -1,6 +1,6 @@
 import { throwIf } from "../assert";
 
-type PreviousDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+export type PreviousDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /**
  * Joins a property key and a nested path using a dot separator.
@@ -11,7 +11,7 @@ type PreviousDepth = [never, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
  * @typeParam K - Property key to prepend to the path
  * @typeParam P - Nested dot-separated path
  */
-type Join<K, P> = K extends string | number
+export type Join<K, P> = K extends string | number
   ? P extends string
     ? `${K}.${P}`
     : never
@@ -25,9 +25,10 @@ type Join<K, P> = K extends string | number
  *
  * @typeParam T - Array or tuple type
  */
-type ArrayIndex<T extends readonly unknown[]> = number extends T["length"]
-  ? `${number}`
-  : Exclude<keyof T, keyof unknown[]> & `${number}`;
+export type ArrayIndex<T extends readonly unknown[]> =
+  number extends T["length"]
+    ? `${number}`
+    : Exclude<keyof T, keyof unknown[]> & `${number}`;
 
 /**
  * Recursively generates valid dot-separated paths for an object or array.

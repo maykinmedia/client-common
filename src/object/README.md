@@ -9,4 +9,4 @@ project's dependencies.
 
 ## API
 
-[View full API documentation](../../docs/array/README.md)
+[View full API documentation](../../docs/object/README.md)

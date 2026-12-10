@@ -6,7 +6,7 @@
 
 # Function: createFactory()
 
-> **createFactory**\<`T`\>(`fixture`): `Factory`\<`T`\>
+> **createFactory**\<`T`\>(`fixture`): [`Factory`](../type-aliases/Factory.md)\<`T`\>
 
 Creates a factory that produces fresh copies of `fixture`, with optional overrides,
 for building test data of type `T` one at a time or in batches.
@@ -29,7 +29,7 @@ The base fixture used for every object the produced factory creates.
 
 ## Returns
 
-`Factory`\<`T`\>
+[`Factory`](../type-aliases/Factory.md)\<`T`\>
 
 A function that takes optional `values` and assigns them to a clone of `fixture`
 before returning it. The function also has a `batch` method that creates `amount` objects
