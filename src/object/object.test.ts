@@ -233,4 +233,33 @@ describe("getByDotSeparatedPath", () => {
       getByDotSeparatedPath(ARRAY_MEMBERS, "0.yearOfBirth.foo", false),
     ).toBeUndefined();
   });
+
+  it("should infer types", () => {
+    expectTypeOf(
+      getByDotSeparatedPath(OBJECT_MEMBERS, "ginger.firstName"),
+    ).toEqualTypeOf<"Geri">();
+    expectTypeOf(
+      getByDotSeparatedPath(OBJECT_MEMBERS, "scary.firstName"),
+    ).toEqualTypeOf<"Melanie">();
+    expectTypeOf(
+      getByDotSeparatedPath(OBJECT_MEMBERS, "sporty.firstName"),
+    ).toEqualTypeOf<"Melanie">();
+    expectTypeOf(
+      getByDotSeparatedPath(ARRAY_MEMBERS, "0.firstName"),
+    ).toEqualTypeOf<"Emma">();
+    expectTypeOf(
+      getByDotSeparatedPath(ARRAY_MEMBERS, "1.firstName"),
+    ).toEqualTypeOf<"Victoria">();
+  });
+
+  it("should not add undefined to the type for a null value on the path in strict mode", () => {
+    type User = { address: { city: string } | null };
+    const withAddress: User = { address: { city: "Amsterdam" } };
+
+    const nonStrict = getByDotSeparatedPath(withAddress, "address.city", false);
+    expectTypeOf(nonStrict).toEqualTypeOf<string | undefined>();
+
+    const strict = getByDotSeparatedPath(withAddress, "address.city");
+    expectTypeOf(strict).toEqualTypeOf<string>();
+  });
 });

@@ -45,14 +45,18 @@ Dot-separated path identifying the nested value
 `true`
 
 Optional (default `true`), whether to throw errors when `path`
-                does not resolve. Setting this to `false` will return
+                does not resolve, including when traversing through `null`
+                or `undefined`. Setting this to `false` will return
                 `undefined` in such cases.
 
 ### Returns
 
 [`DotPathValue`](../type-aliases/DotPathValue.md)\<`T`, `P`\>
 
-The value at the specified path, inferred from the input type
+The value at the specified path, inferred from the input type.
+         In strict mode, nullish intermediate values are excluded from the
+         type, since traversing them throws. In non-strict mode, the type
+         additionally includes `undefined`.
 
 ### Throws
 
@@ -97,14 +101,18 @@ Dot-separated path identifying the nested value
 `false`
 
 Optional (default `true`), whether to throw errors when `path`
-                does not resolve. Setting this to `false` will return
+                does not resolve, including when traversing through `null`
+                or `undefined`. Setting this to `false` will return
                 `undefined` in such cases.
 
 ### Returns
 
 `undefined` \| [`DotPathValue`](../type-aliases/DotPathValue.md)\<`T`, `P`\>
 
-The value at the specified path, inferred from the input type
+The value at the specified path, inferred from the input type.
+         In strict mode, nullish intermediate values are excluded from the
+         type, since traversing them throws. In non-strict mode, the type
+         additionally includes `undefined`.
 
 ### Throws
 
