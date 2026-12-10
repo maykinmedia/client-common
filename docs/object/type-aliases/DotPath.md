@@ -6,7 +6,7 @@
 
 # Type Alias: DotPath\<T, Depth\>
 
-> **DotPath**\<`T`, `Depth`\> = `Depth` *extends* `0` ? `never` : `T` *extends* `null` \| `undefined` ? `never` : `T` *extends* readonly infer U[] ? `ArrayIndex`\<`T`\> \| `Join`\<`ArrayIndex`\<`T`\>, `DotPath`\<`U`, `PreviousDepth`\[`Depth`\]\>\> : `T` *extends* `object` ? \{ \[K in keyof T & (string \| number)\]: \`$\{K\}\` \| Join\<K, DotPath\<T\[K\], PreviousDepth\[Depth\]\>\> \}\[keyof `T` & `string` \| `number`\] : `never`
+> **DotPath**\<`T`, `Depth`\> = `Depth` *extends* `0` ? `never` : `T` *extends* `null` \| `undefined` ? `never` : `T` *extends* readonly infer U[] ? [`ArrayIndex`](ArrayIndex.md)\<`T`\> \| [`Join`](Join.md)\<[`ArrayIndex`](ArrayIndex.md)\<`T`\>, `DotPath`\<`U`, [`PreviousDepth`](PreviousDepth.md)\[`Depth`\]\>\> : `T` *extends* `object` ? \{ \[K in keyof T & (string \| number)\]: \`$\{K\}\` \| Join\<K, DotPath\<T\[K\], PreviousDepth\[Depth\]\>\> \}\[keyof `T` & `string` \| `number`\] : `never`
 
 Recursively generates valid dot-separated paths for an object or array.
 

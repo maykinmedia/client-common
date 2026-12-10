@@ -1,10 +1,10 @@
-type Factory<T extends object> = FactoryFnSingle<T> & {
+export type Factory<T extends object> = FactoryFnSingle<T> & {
   batch: FactoryFnBatch<T>;
 };
 
-type FactoryFnSingle<T extends object> = (values?: Partial<T>) => T;
+export type FactoryFnSingle<T extends object> = (values?: Partial<T>) => T;
 
-type FactoryFnBatch<T extends object> = (
+export type FactoryFnBatch<T extends object> = (
   amount: number,
   values?: Partial<T> | Partial<T>[],
 ) => T[];
