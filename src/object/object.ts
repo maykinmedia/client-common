@@ -164,7 +164,7 @@ export function getByDotSeparatedPath<T extends object, P extends DotPath<T>>(
         );
       }
 
-      current = (current as Record<number | string, unknown>)[part];
+      current = Reflect.get(current, part);
     }
   }
 
