@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getByDotSeparatedPath } from "./object.ts";
+import { getByDotSeparatedPath } from "./getbydotseparatedpath.ts";
 
 describe("getByDotSeparatedPath", () => {
   const OBJECT_MEMBERS = {
